@@ -1,0 +1,21 @@
+.reader-tools{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:wrap}
+.reader-tools button{white-space:nowrap;font-size:13px}
+.reader-bar{grid-template-columns:auto 1fr auto}
+.reader-bar>span{text-align:center}
+.shelf-actions #download-shelf{white-space:nowrap}
+.text-editor{width:min(640px,94vw)}
+.ebook-dialog{width:min(520px,94vw)}
+.text-editor .dialog-bar,.ebook-dialog .dialog-bar{position:sticky;top:0;background:#f3eee1;z-index:5}
+.tools-note{margin:14px 20px;font:13px/1.7 -apple-system,"PingFang SC",sans-serif;color:#626453}
+.page-picker{display:flex;align-items:center;gap:12px;margin:16px 20px;font-size:14px}
+.page-picker select{flex:1;min-width:0;font:inherit;padding:8px;background:#fffdf7;color:#242820;border:1px solid #bbb8a8}
+.text-fields{display:grid;gap:15px;padding:0 20px}
+.text-field{display:grid;gap:6px;font-size:13px}
+.text-field textarea{width:100%;resize:vertical;min-height:58px;padding:10px;border:1px solid #bab6a5;background:#fffdf7;color:#242820;font:15px/1.65 -apple-system,"PingFang SC",sans-serif}
+.editor-footer,.download-options{display:flex;gap:12px;flex-wrap:wrap;margin:18px 20px}
+.editor-footer button,.download-options button{padding:10px 16px;border:1px solid #788069;background:none;color:#2c3528}
+#save-text,#download-pdf{background:#354432;color:#fff9e9}
+.tools-status{min-height:1.7em;margin:12px 20px 18px;font-size:13px;line-height:1.7}
+.ebook-dialog button:disabled{opacity:.5;cursor:wait}
+.ebook-export .sheet{box-shadow:none}
+@media(max-width:760px){.reader-bar{grid-template-columns:auto 1fr;gap:3px 8px}.reader-bar>span{text-align:right;font-size:12px}.reader-tools{grid-column:1/-1;justify-content:center}.reader-tools button{padding:4px 10px}#book{--page-w:min(calc(100vw - 24px),calc((100svh - 155px)*.75),490px)}.shelf-actions{flex-wrap:wrap}.shelf-actions #download-shelf{font-size:12px}}

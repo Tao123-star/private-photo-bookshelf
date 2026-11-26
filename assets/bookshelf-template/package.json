@@ -1,0 +1,12 @@
+{
+  "name": "private-photo-bookshelf-template",
+  "version": "0.7.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/shelf.mjs --bundle --minify --legal-comments=eof --outfile=shelf.bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "three": "0.181.2"
+  }
+}

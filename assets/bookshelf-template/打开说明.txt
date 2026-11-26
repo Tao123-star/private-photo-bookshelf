@@ -1,0 +1,8 @@
+运行要求：Python 3 和支持 WebGL 的现代浏览器。无需安装 Node 或联网。
+
+macOS：双击“启动书架.command”，或在终端运行 python3 启动书架.py。
+Windows / Linux：在本文件夹运行 python 启动书架.py 或 python3 启动书架.py。
+
+初始只有空白册，不含任何私人照片或旅行记录。让 Codex 使用 private-photo-bookshelf Skill，把你自己的旅行素材制作后加入这个书架。
+
+请保存整个文件夹。搬家前在书内“编辑文字”中备份全部文字；在新位置打开后恢复备份。PDF 和离线 HTML 可在成书后下载，视频在书架中观看。

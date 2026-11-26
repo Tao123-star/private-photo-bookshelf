@@ -1,0 +1,142 @@
+body.reading{background:#252921;color:#f6f0e5}
+#book{--page-w:min(calc((100vw - 72px)/2),calc((100svh - 131px)*.75),525px);--page-h:calc(var(--page-w)*4/3);--paper:#f0ece1;--dark-ink:#252922;min-height:100svh;padding:0 14px 14px;display:flex;flex-direction:column;align-items:center}
+.reader-bar{width:min(1120px,100%);min-height:53px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:5px 2px;color:#f7f1e6}
+.reader-bar>span{font-family:var(--song);letter-spacing:.12em}
+.reader-bar button,.reader-controls button,.dialog-bar button{background:none;border:0;padding:7px 9px;text-decoration:none}
+.reader-bar button:first-child{justify-self:start}
+.reader-bar button:last-child{justify-self:end}
+.reader-bar button:hover,.reader-controls button:hover,.dialog-bar button:hover{background:#949c832f}
+.turntable{width:calc(var(--page-w)*2);height:var(--page-h);display:flex;justify-content:center;position:relative;perspective:2000px;isolation:isolate;touch-action:pan-y;outline:none}
+.physical-pages{display:flex;position:relative;justify-content:center}
+.physical-pages::after{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:18px;background:linear-gradient(90deg,transparent,#15130d29,transparent);pointer-events:none}
+.physical-pages.single::after{display:none}
+.sheet{position:relative;flex:0 0 var(--page-w);width:var(--page-w);height:var(--page-h);overflow:hidden;display:block;container-type:inline-size;background:var(--paper);color:var(--dark-ink);box-shadow:0 5px 20px #0608055c}
+.sheet.tone-night{background:#202a2a;color:#f5ecda}
+.sheet.tone-olive{background:#dce0d2;color:#223228}
+.sheet h2{position:absolute;font:600 10cqw/1.12 var(--song);letter-spacing:-.055em;z-index:1}
+.sheet .intro-text{position:absolute;font:400 3.9cqw/1.6 var(--song);z-index:1}
+.sheet .folio{position:absolute;bottom:3.3%;right:6.8%;font:500 2.65cqw/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.09em;z-index:2}
+.sheet .folio.light{color:#fff4dd;text-shadow:0 1px 4px #111}
+.sheet:last-child:nth-child(even) .folio{right:6.8%}
+.sheet .meta,.sheet .caption,.sheet .credit{position:absolute;font:500 2.7cqw/1.45 var(--sans);z-index:1}
+.sheet>.caption{left:8%;right:8%;bottom:7%;white-space:pre-line}
+.sheet>.credit{left:8%;right:17%;bottom:3%;font-size:2.1cqw}
+.sheet .credit{font-size:2.4cqw}
+.sheet button{font:inherit;color:inherit;cursor:pointer}
+.sheet .frame{position:absolute;display:block;overflow:hidden;margin:0;padding:0;border:0;background:#9094872a}
+.sheet .frame:hover{filter:brightness(1.025)}
+.sheet .frame:focus-visible{z-index:4;outline-offset:-3px}
+.frame img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.frame.contain img{object-fit:contain}
+.cover-sheet .frame,.type-image .frame,.type-back .frame{inset:0}
+.cover-sheet .frame img{object-position:center 37%}
+.cover-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#132b4558,transparent 46%,transparent 74%,#1219109c)}
+.cover-sheet h2{top:11%;left:9%;font-size:26cqw;color:#fff9ea;letter-spacing:.035em;line-height:1}
+.cover-sheet .subtitle{position:absolute;z-index:2;top:33%;left:10%;font:400 5.7cqw var(--song);color:#fff9ea}
+.cover-sheet .issue-line{position:absolute;z-index:2;bottom:10%;left:10%;right:10%;border-top:1px solid #fff5dbaa;padding-top:3.3%;color:#fff5df;font:400 3.2cqw/1.65 var(--sans)}
+.cover-sheet .issue-line span{display:block;font-size:2.85cqw}
+.type-letter .meta{top:8%;left:8%;font-size:3.1cqw}
+.type-letter h2{top:14%;left:7%;font-size:11.6cqw;white-space:pre-line}
+.type-letter .intro-text{top:38%;left:8%;right:10%}
+.type-letter .frame{left:0;right:0;bottom:10%;height:33%}
+.sheet .play-link{position:absolute;z-index:3;padding:.45em 0;background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;font-size:3.3cqw;font-weight:600}
+.type-letter .play-link{left:8%;bottom:4.8%}
+.type-sequence h2{left:7.5%;top:7.5%}
+.type-sequence .frame:nth-of-type(1){left:7.5%;right:7.5%;top:20.5%;height:42%}
+.type-sequence .frame:nth-of-type(2){left:51%;right:7.5%;top:65.5%;height:24%}
+.type-sequence .caption{left:7.5%;top:70%;max-width:36%}
+.type-walk .frame:nth-of-type(1){left:8%;width:57%;top:7.5%;height:64%}
+.type-walk .frame:nth-of-type(2){left:69%;right:6.5%;top:35%;height:34%}
+.type-walk h2{left:8%;bottom:14%}
+.type-walk .caption{left:8%;bottom:8%}
+.type-diptych h2{bottom:18%;left:8%}
+.type-diptych .frame:nth-of-type(1){left:8%;width:46%;top:8%;height:56%}
+.type-diptych .frame:nth-of-type(2){left:57%;width:40%;top:20%;height:46%}
+.type-diptych .intro-text{left:8%;right:11%;bottom:9.4%;font-size:3.1cqw}
+.type-diptych .credit{left:8%;bottom:4%}
+.type-family h2{left:7%;top:7%;font-size:10.5cqw}
+.type-family .frame:nth-of-type(1){left:0;right:0;top:23%;height:46%}
+.type-family .frame:nth-of-type(2){left:64%;right:7%;top:72.5%;height:18%}
+.type-family .intro-text{left:7%;right:40%;top:74%;font-size:3.2cqw}
+.type-offset h2{left:8%;top:8%}
+.type-offset .frame:nth-of-type(1){left:8%;width:49%;top:22%;height:58%}
+.type-offset .frame:nth-of-type(2){left:60%;right:6%;top:42%;height:44%}
+.type-triptych h2{left:8%;bottom:7%}
+.type-triptych .frame:nth-of-type(1){left:0;right:0;top:0;height:47%}
+.type-triptych .frame:nth-of-type(2){left:7%;width:55%;top:51%;height:27%}
+.type-triptych .frame:nth-of-type(3){left:65%;right:6%;top:51%;height:33%}
+.type-cliff-left .frame:first-of-type,.type-cliff-right .frame:first-of-type{left:0;right:0;top:0;height:73%}
+.frame.split img{position:absolute;top:0;left:0;width:200%;max-width:none;height:100%}
+.frame.split.right img{left:-100%}
+.type-cliff-left h2{left:8%;bottom:12%}
+.type-cliff-right .frame:nth-of-type(2){right:7%;top:51%;width:29%;height:23%}
+.type-cliff-right .intro-text{left:7%;right:8%;bottom:7.8%;font-size:3.08cqw}
+.type-cliff-right .credit{bottom:3.7%;left:7%}
+.type-portrait .frame{left:8%;width:84%;top:6.7%;height:78.8%}
+.type-portrait h2{left:8%;bottom:5.3%;font-size:7cqw}
+.type-portrait:has(>.caption) .frame{height:66%}
+.type-portrait:has(>.caption) h2{bottom:19%;right:8%}
+.type-portrait>.caption{left:8%;right:8%;bottom:7%;font-size:2.9cqw;line-height:1.5}
+.type-image h2{left:8%;bottom:8%;font-size:9cqw;color:#fff7e9;text-shadow:0 2px 14px #151914,0 1px 3px #151914}
+.type-image::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(transparent,#1619127d);pointer-events:none}
+.type-rest .frame{top:15%;left:24%;width:53%;height:59%}
+.type-rest h2{left:24%;bottom:13%;font-size:9cqw}
+.type-closing .frame{top:11%;left:17%;width:66%;height:54%}
+.type-closing h2{left:17%;bottom:23%;font-size:9.5cqw}
+.type-closing .play-link{left:17%;bottom:10%}
+.type-back .frame{inset:7% 10% 23%}
+.type-back h2{bottom:13%;left:10%;font-size:8.8cqw}
+.type-back .caption{bottom:7%;left:10%}
+.reader-controls{min-height:53px;width:min(1068px,100%);display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f7f1e6}
+.reader-controls output{min-width:78px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.reader-controls button[disabled]{opacity:.35;cursor:default;background:none}
+.turn{position:absolute;top:0;width:var(--page-w);height:var(--page-h);left:50%;transform-origin:left center;transform-style:preserve-3d;z-index:10;pointer-events:none}
+.turn.prev{left:0;transform-origin:right center}
+.turn.center{left:calc(50% - var(--page-w)/2);transform-origin:center}
+.turn-side{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.turn-back{transform:rotateY(180deg)}
+.reader-dialog{max-width:min(94vw,1050px);max-height:92svh;border:1px solid #ada995;padding:0;color:#23281f;background:#f3eee1}
+.reader-dialog::backdrop{background:#131713df}
+.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 14px}
+.reader-dialog img{width:auto;max-width:100%;max-height:76svh;margin:auto;object-fit:contain}
+.reader-dialog video{display:block;width:min(92vw,960px);aspect-ratio:16/9;background:#191e16}
+#contents{width:min(90vw,375px)}
+.toc-list{display:grid;padding:0 14px 12px}
+.toc-list button{display:flex;gap:15px;align-items:baseline;text-align:left;color:inherit;background:none;border:0;border-top:1px solid #c9c4b3;padding:10px 5px}
+.toc-list button span{font-variant-numeric:tabular-nums;font-size:12px;color:#5e6554}
+.toc-list button:hover{background:#dde0d3}
+@media(max-width:760px){
+ #book{--page-w:min(calc(100vw - 20px),calc((100svh - 117px)*.75),490px);padding-inline:10px}
+ .turntable{width:var(--page-w);perspective:1350px}
+ .reader-bar{font-size:13px}.reader-bar>span{font-weight:600}
+}
+@media(prefers-reduced-motion:reduce){.turn{display:none}}
+
+.sheet.tone-clay{background:#d9beaa;color:#2d281f}
+.sheet.tone-sand{background:#e6cfaa;color:#342a1e}
+.cover-sheet.cover-long h2{top:10%;font-size:18.5cqw}
+.cover-sheet.cover-long .subtitle{top:28%}
+.type-letter .credit{bottom:4%;left:8%}
+.type-family .credit{bottom:4%;left:7%}
+.type-wide .frame{left:0;right:0;top:18%;height:58%}
+.type-wide h2{left:8%;top:6.8%;font-size:9cqw}
+.type-wide .caption{left:8%;bottom:15%}
+.type-cord .frame{top:7%;left:8%;right:8%;height:47%}
+.type-cord h2{left:8%;top:61%;font-size:9cqw}
+.type-cord .intro-text{left:8%;right:8%;top:73%;font-size:3.4cqw}
+.type-cord .play-link{left:8%;bottom:8%}
+.cover-sheet.cover-long::after{background:linear-gradient(#2215179e,transparent 42%,transparent 73%,#121910a3)}
+
+/* 宁国第二期：两段经历之间的文字页 */
+.type-journal .meta{top:9%;left:9%;font-size:3cqw}
+.type-journal h2{top:19%;left:8.5%;right:8%;font-size:10.3cqw;line-height:1.25;white-space:pre-line}
+.type-journal .intro-text{top:46%;left:9%;right:10%;font-size:3.9cqw;line-height:1.8;white-space:pre-line}
+.type-image h2{white-space:pre-line;line-height:1.2}
+
+.type-portrait-note .meta{top:5%;left:8%}
+.type-portrait-note .frame{top:10%;left:8%;right:8%;height:51%}
+.type-portrait-note .frame img{object-fit:contain}
+.type-portrait-note h2{left:8%;right:8%;top:66%;font-size:9cqw}
+.type-portrait-note .intro-text{left:8%;right:8%;top:77%;font-size:3.15cqw;line-height:1.6}
+
+/* Ningguo cover: luminous rainy bamboo, 2026-11-24. */

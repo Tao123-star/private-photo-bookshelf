@@ -1,0 +1,21 @@
+{
+  "id": "example-trip",
+  "title": "活动名或目的地",
+  "subtitle": "",
+  "date_start": "2026-01-01",
+  "date_end": "2026-01-01",
+  "cover": "photos/cover.jpg",
+  "pages": [
+    {
+      "title": "这一次出游",
+      "text": "在这里用真实细节交代这是什么活动、谁去了以及为什么去。",
+      "photos": [
+        "photos/01.jpg"
+      ],
+      "id": "page-001"
+    }
+  ],
+  "video": null,
+  "photo_sources": "photo-sources.csv",
+  "video_sources": null
+}

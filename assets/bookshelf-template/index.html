@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>行万里路 · 私人影像书架</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="shelf.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="bookshelf-tools.css">
+
+</head>
+<body>
+<main id="shelf">
+    <div class="wrap">
+    <div class="shelf-heading"><h1>行万里路</h1><p class="caption">私人影像书架</p></div>
+    <div class="shelf-stage" id="shelf-stage"><div class="shelf-fallback" id="shelf-books" aria-label="书籍列表"><button type="button" id="basic-pick">空白册</button></div></div>
+    <div class="shelf-info">
+      <div aria-live="polite"><h2 id="shelf-title"></h2><p class="caption" id="shelf-note"></p></div>
+      <div class="shelf-actions">
+        <div class="shelf-pan" aria-label="移动书架"><button id="pan-left" type="button" aria-label="向左浏览">←</button><button id="pan-right" type="button" aria-label="向右浏览">→</button></div>
+        <button id="open-book" type="button" hidden>打开旅行册 ↗</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<article id="book" hidden aria-label="旅行特辑">
+  <nav class="reader-bar" aria-label="阅读工具"><button id="back" type="button">← 书架</button><span id="reader-title">旅行影像书</span><button id="toc-open" type="button">目录</button></nav>
+  <div class="turntable" id="turntable" aria-label="左右翻页" tabindex="0"><div id="current-pages" class="physical-pages"></div></div>
+  <nav class="reader-controls" aria-label="翻页"><button id="previous" type="button">← 上一页</button><output id="page-count" aria-live="polite"></output><button id="next" type="button">下一页 →</button></nav>
+</article>
+<dialog id="contents" class="reader-dialog" aria-label="特辑目录">
+  <div class="dialog-bar"><strong>目录</strong><button type="button" data-close="contents">关闭</button></div>
+  <div id="toc-list" class="toc-list"></div>
+</dialog>
+<dialog id="photo-dialog" class="reader-dialog" aria-label="放大照片">
+  <div class="dialog-bar"><span id="photo-title"></span><button type="button" data-close="photo-dialog">关闭</button></div>
+  <img id="large-photo" alt="">
+</dialog>
+<dialog id="video-dialog" class="reader-dialog" aria-label="旅行视频">
+  <div class="dialog-bar"><strong id="video-title">旅行 Vlog</strong><button type="button" data-close="video-dialog">关闭</button></div>
+  <video id="film" controls playsinline preload="none"></video>
+</dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="shelf-config.js"></script>
+<script type="module" src="bootstrap.js"></script>
+</body>
+</html>
