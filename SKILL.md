@@ -2,7 +2,8 @@
 name: private-photo-bookshelf
 description: 用本地照片、视频与真实回忆制作可编辑的私人旅行或生活影像书，完成素材整理选片、文字与地方知识编辑、图文排版、交互书架及整册PDF；也用于只补书脊目录、局部改册和素材迁移。
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
+  release_date: "2026-11-28"
 ---
 
 # 私人影像书架
@@ -41,7 +42,7 @@ metadata:
 | 3. 选片与回忆 | 分阶段模式交付选片板并接收选择；直接模式自主精选。读取已有完整状态与记忆，形成整册选集与故事线 | 同上；不以某次测试导出代替全部选择 |
 | 4. 内容编辑 | 把记忆点写成连贯正文，提炼标题和图注，补有依据的地方知识，按内容策划绘画 | [真实叙事](references/editorial.md)、[知识与插画](references/place-and-illustration.md) |
 | 5. 设计成书 | 用代表页校准，再完成全册图文；按本次范围处理视频、原声、热点与静态替代 | [版式方法](references/design-language.md)、[阅读与导出](references/reader-and-export.md) |
-| 6. 上架交付 | 对应本册封面、目录和入口，交付网页、完整PDF、编辑数据或备份、来源索引，并记录实际验收范围 | [阅读与导出](references/reader-and-export.md)、[存储](references/shelf-storage.md) |
+| 6. 上架交付与归档 | 对应本册封面、目录和入口；完成后直接将成书、实际使用素材、正式PDF及已交付附加格式按册归入当前私人影像书架，保存编辑数据和来源索引，并记录实际验收范围 | [阅读与导出](references/reader-and-export.md)、[存储](references/shelf-storage.md) |
 
 每本新册都进行独立封面设计，使用 `photo-magazine-cover`；新册策划使用 `photo-story-magazine` 中适用的编辑与设计方法，已有认可方案可复用。栅格视觉生成与编辑使用适用的 `imagegen` 工作流，资料研究和视频制作按具体任务调用相应工具。辅助方法服从用户确认的审美与范围，不把强设计、大色场、插画或视频变成每册配额；可选的是表现手法，封面、编辑正文、地方内容、有效图注、版式节奏及交付验收不能因此省略。
 

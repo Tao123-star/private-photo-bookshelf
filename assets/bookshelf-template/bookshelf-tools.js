@@ -7,7 +7,7 @@
   let saved = {}, editingSlot, editingPage, exporting = false;
   try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (_) { saved = {}; }
   if (!saved || typeof saved !== "object" || Array.isArray(saved)) saved = {};
-  const keyFor = slot => window.bookshelfIssues[slot].edition.storageKey || window.bookshelfIssues[slot].edition.title;
+  const keyFor = slot => { const e=window.bookshelfIssues[slot].edition; return (e.storageKey || e.title)+(e.textRevision ? ":"+e.textRevision : ""); };
   for (const [slot, issue] of Object.entries(window.bookshelfIssues)) {
     original.set(slot, structuredClone(issue.edition.pages));
     const changes = saved[keyFor(slot)];

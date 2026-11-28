@@ -24,10 +24,13 @@ python3 scripts/init_bookshelf.py "/path/to/我的旅行书架"
 2. 以 `assets/issue.template.json` 为基础写 `issue.json`；执行 `scripts/check_issue.py`。册内资源使用相对路径，封面与照片不得指向原片目录或其他用户的工程。
 3. 在工程 `shelf-config.js` 的 `volumes` 中登记 `{slot: 1, manifest: "volumes/my-trip/issue.json"}`。`slot` 是稳定书位，排序不重编号。先登记书名但尚无正文时可用 `{slot: 1, title: "目的地", date: "2026.05", chronology: 202605}`；初始模板保持空数组。
 4. 刷新验证本册及邻册的抽出、归位、入口、保存与下载。已命名册按时间放上层，其余空白册补位；超过现有容量时先调整书位或分组，不隐藏已有册子。
+5. 成书或优化完成后，按[存储说明](shelf-storage.md)直接把正式PDF及确实交付的附加格式归入本册 `exports/`，使用素材、来源和编辑源随册保存。不要只交付书架外临时路径。
 
 运行器会在清单内页前补封面。每页保留稳定 `id`；`photos` 为相对路径数组，`photo_captions` 为对应图片描述，读者可见图注使用 `caption`。可用 `layout` 指定 `letter`、`wide`、`family`、`triptych`、`diptych`、`walk`、`portrait`、`portrait-note`、`sequence`、`journal`、`back` 等基础版式；`tone` 设置本册主题类。不要用按图片数量推断的默认版式替代逐跨页设计。
 
 册内 `stylesheet` 可扩展版式和本地字体，选择器限定在本册 `tone` 类，字体与图片也须随册保存。可选 `date_label`、`spine_date` 保留用户实际日期精度，`chronology` 用于排序；不补造日期。`shelf_cover` 指向独立完整排字封面，否则书架会在主视觉上排地名、副标题和日期。更新烘焙封面时同步重新生成该文件。
+
+重编正文且需要避免旧版浏览器补丁遮住新内容时，可设置新的 `text_revision`。稳定册号保持不变，旧编辑留在原命名空间；备份仍按册号和页面标识对应，用户明确恢复时应用到当前版本。
 
 清单 `video.file` 接入本册视频；页面 `video: true` 和可选 `video_start_seconds` 设置入口。网页支持资料来源 `source: ["资料名称", "https://..."]`。动态内容的关键说明、图注与静态替代必须写入页面，下载书不依赖视频。导出照片默认保留所选阅读资源的像素尺寸，可显式设置 `export_max_edge`；不改原件。PDF为页面图像，离线HTML保留文字；要求文字可选PDF时另外制作并验证，不误称现有下载器具备此能力。
 

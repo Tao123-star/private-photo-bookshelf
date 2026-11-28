@@ -4,12 +4,13 @@
   const footer = editor.querySelector(".editor-footer");
   const status = editor.querySelector(".tools-status");
   const fields = ["title", "subtitle", "kicker", "text", "caption", "sourceLabel"];
+  const keyFor = edition => edition.storageKey + (edition.textRevision ? ":" + edition.textRevision : "");
   function button(label) {
     const el = document.createElement("button"); el.type = "button"; el.textContent = label; footer.append(el); return el;
   }
   button("备份全部文字").onclick = () => {
     const data = {version:1, savedAt:new Date().toISOString(), books:Object.values(window.bookshelfIssues).map(({edition}) => ({
-      id:edition.storageKey,
+      id:edition.storageKey, revision:edition.textRevision || "",
       pages:edition.pages.map(p => {
         const result = {id:p.id};
         for (const f of fields) if (typeof p[f] === "string") result[f] = p[f];
@@ -45,7 +46,8 @@
           }
           patches[page.id]=patch; count++;
         }
-        next[book.id] = {...next[book.id],...patches};
+        const bookKey = keyFor(issue.edition);
+        next[bookKey] = {...next[bookKey],...patches};
       }
       if (!count) throw new Error("备份中没有与当前册号和页面对应的文字");
       localStorage.setItem(key,JSON.stringify(next));

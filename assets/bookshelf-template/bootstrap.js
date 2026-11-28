@@ -67,7 +67,7 @@ async function loadVolume(entry) {
     const style = document.createElement("style"); style.textContent = exportStyles; document.head.append(style);
   }
   const edition = {
-    title:data.title, storageKey:data.id, pages,
+    title:data.title, storageKey:data.id, textRevision:data.text_revision || data.textRevision || "", pages,
     contents:data.contents || pages.map((p,i) => [i+1,p.title || "影像 " + (i+1)]),
     photos:path => path, exportStyles,
     exportMaxEdge:data.export_max_edge || null
